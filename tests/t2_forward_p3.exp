@@ -1,0 +1,6 @@
+# t2_forward avec 3 nop de padding
+x1 00000005
+x2 00000003
+x3 00000008
+x4 00000003
+cycles 21

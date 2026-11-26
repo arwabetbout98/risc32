@@ -1,0 +1,8 @@
+02A00093   // 0x00  addi x1, x0, 42    x1 = 42 (la donnée)
+00800113   // 0x04  addi x2, x0, 8     x2 = 8  (l'adresse)
+00000013   // 0x08  nop
+00000013   // 0x0C  nop
+00112023   // 0x10  sw   x1, 0(x2)     mémoire[8] = 42
+00012183   // 0x14  lw   x3, 0(x2)     x3 = 42
+00118233   // 0x18  add  x4, x3, x1    utilise x3 tout de suite -> STALL
+00000073   // 0x1C  ecall              halt

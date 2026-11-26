@@ -1,0 +1,6 @@
+# t3_sw_lw avec 1 nop de padding
+x1 0000002A
+x2 00000008
+x3 0000002A
+mem 8 0000002A
+cycles 17

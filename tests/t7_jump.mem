@@ -1,0 +1,14 @@
+00C000EF   // 0x00  jal  x1, +12      x1 = 0x04, va a 0x0C
+06300113   // 0x04  addi x2, x0, 99   effacee
+06300193   // 0x08  addi x3, x0, 99   effacee
+02D00213   // 0x0C  addi x4, x0, 45   x4 = 0x2D (impair)
+00000013   // 0x10  nop
+00000013   // 0x14  nop
+000202E7   // 0x18  jalr x5, 0(x4)    x5 = 0x1C, va a 0x2D & ~1 = 0x2C
+06300313   // 0x1C  addi x6, x0, 99   effacee
+06300393   // 0x20  addi x7, x0, 99   effacee
+06300413   // 0x24  addi x8, x0, 99   jamais atteinte
+06300493   // 0x28  addi x9, x0, 99   jamais atteinte
+0080056F   // 0x2C  jal  x10, +8      x10 = 0x30, va a 0x34
+06300593   // 0x30  addi x11, x0, 99  effacee
+00000073   // 0x34  ecall

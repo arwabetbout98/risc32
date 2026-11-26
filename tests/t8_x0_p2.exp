@@ -1,0 +1,6 @@
+# t8_x0 avec 2 nop de padding
+x0 00000000
+x1 00000007
+x2 00000000
+x3 00000000
+cycles 17

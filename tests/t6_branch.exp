@@ -1,0 +1,6 @@
+# test 6 : beq pris / non pris
+x4 00000001
+x5 00000000
+x6 00000000
+x7 00000001
+cycles 16

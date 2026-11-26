@@ -1,0 +1,5 @@
+00500013   // 0x00  addi x0, x0, 5    essaie d'ecrire 5 dans x0
+00700093   // 0x04  addi x1, x0, 7    x0 vient de MEM -> doit lire 0 -> x1 = 7
+00000133   // 0x08  add  x2, x0, x0   x0 vient de WB  -> doit lire 0 -> x2 = 0
+000001B3   // 0x0C  add  x3, x0, x0   x0 ecrit au meme cycle -> x3 = 0
+00000073   // 0x10  ecall

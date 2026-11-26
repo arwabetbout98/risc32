@@ -1,0 +1,4 @@
+# test 4 : load-use (1 stall)
+x3 0000002A
+x4 00000054
+cycles 13

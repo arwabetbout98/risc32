@@ -1,0 +1,12 @@
+00500093   // 0x00  addi x1, x0, 5
+00500113   // 0x04  addi x2, x0, 5
+00700193   // 0x08  addi x3, x0, 7
+00000013   // 0x0C  nop
+00000013   // 0x10  nop
+00308463   // 0x14  beq x1, x3, +8    5 != 7 -> NON pris
+00100213   // 0x18  addi x4, x0, 1    doit s'executer
+00208663   // 0x1C  beq x1, x2, +12   5 == 5 -> PRIS, va a 0x28
+06300293   // 0x20  addi x5, x0, 99   doit etre effacee (flush)
+06300313   // 0x24  addi x6, x0, 99   doit etre effacee (flush)
+00100393   // 0x28  addi x7, x0, 1    cible du saut
+00000073   // 0x2C  ecall

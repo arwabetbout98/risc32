@@ -1,0 +1,14 @@
+01000113   // 0x00  addi x2, x0, 16     x2 = 16 (adresse)
+F8500093   // 0x04  addi x1, x0, -123   x1 = FFFFFF85
+FFE00193   // 0x08  addi x3, x0, -2     x3 = FFFFFFFE
+00000013   // 0x0C  nop
+00000013   // 0x10  nop
+001100A3   // 0x14  sb  x1, 1(x2)       octet 85 -> adresse 17
+00311123   // 0x18  sh  x3, 2(x2)       FFFE -> adresses 18-19
+00012203   // 0x1C  lw  x4, 0(x2)       x4 = FFFE8500
+00110283   // 0x20  lb  x5, 1(x2)       x5 = FFFFFF85
+00114303   // 0x24  lbu x6, 1(x2)       x6 = 00000085
+00211383   // 0x28  lh  x7, 2(x2)       x7 = FFFFFFFE
+00215403   // 0x2C  lhu x8, 2(x2)       x8 = 0000FFFE
+00010483   // 0x30  lb  x9, 0(x2)       x9 = 00000000
+00000073   // 0x34  ecall

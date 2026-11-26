@@ -1,0 +1,70 @@
+03400093   // 0x00  addi x1, x0, 52      x1 = 52 (0x34)
+FF000113   // 0x04  addi x2, x0, -16     x2 = -16 (0xFFFFFFF0)
+00000013   // 0x08  nop
+00000013   // 0x0C  nop
+002081B3   // 0x10  add x3, x1, x2       R : x1 + x2
+40208233   // 0x14  sub x4, x1, x2       R : x1 - x2
+001112B3   // 0x18  sll x5, x2, x1       R : x2 << (x1 & 31) = << 20
+00112333   // 0x1C  slt x6, x2, x1       R : -16 < 52 signe -> 1
+001133B3   // 0x20  sltu x7, x2, x1      R : 0xFFFFFFF0 < 52 non signe -> 0
+0020C433   // 0x24  xor x8, x1, x2       R
+001154B3   // 0x28  srl x9, x2, x1       R : >> 20 logique
+40115533   // 0x2C  sra x10, x2, x1      R : >> 20 arithmetique
+0020E5B3   // 0x30  or x11, x1, x2       R
+0020F633   // 0x34  and x12, x1, x2      R
+F9C08693   // 0x38  addi x13, x1, -100   I : 52 - 100
+00409713   // 0x3C  slli x14, x1, 4      I : 52 << 4
+00A0A793   // 0x40  slti x15, x1, 10     I : 52 < 10 -> 0
+FFF0B813   // 0x44  sltiu x16, x1, -1    I : 52 < 0xFFFFFFFF non signe -> 1
+0FF14893   // 0x48  xori x17, x2, 0xff   I
+00415913   // 0x4C  srli x18, x2, 4      I : >> 4 logique
+40415993   // 0x50  srai x19, x2, 4      I : >> 4 arithmetique
+7000EA13   // 0x54  ori x20, x1, 0x700   I
+07F17A93   // 0x58  andi x21, x2, 0x7f   I
+12345B37   // 0x5C  lui x22, 0x12345     U : x22 = 0x12345000
+00001B97   // 0x60  auipc x23, 0x1       U : x23 = pc + 0x1000
+04000C13   // 0x64  addi x24, x0, 64     x24 = 64 (adresse de base)
+016C2023   // 0x68  sw x22, 0(x24)       S : mem[64] = 0x12345000
+002C1223   // 0x6C  sh x2, 4(x24)        S : mem[68..69] = 0xFFF0
+001C03A3   // 0x70  sb x1, 7(x24)        S : mem[71] = 0x34
+000C2C83   // 0x74  lw x25, 0(x24)       L : x25 = 0x12345000
+00000013   // 0x78  nop
+004C1D03   // 0x7C  lh x26, 4(x24)       L : x26 = 0xFFF0 + signe
+00000013   // 0x80  nop
+004C5D83   // 0x84  lhu x27, 4(x24)      L : x27 = 0xFFF0 + zeros
+00000013   // 0x88  nop
+005C0E03   // 0x8C  lb x28, 5(x24)       L : x28 = 0xFF + signe
+00000013   // 0x90  nop
+005C4E83   // 0x94  lbu x29, 5(x24)      L : x29 = 0xFF + zeros
+00000013   // 0x98  nop
+00108463   // 0x9C  beq x1, x1, +8       B : PRIS -> saute l'ori suivant
+001F6F13   // 0xA0  ori x30, x30, 1         ne doit PAS s'executer (x30 bit 0)
+00208463   // 0xA4  beq x1, x2, +8       B : NON pris
+001FEF93   // 0xA8  ori x31, x31, 1         doit s'executer (x31 bit 0)
+00209463   // 0xAC  bne x1, x2, +8       B : PRIS -> saute l'ori suivant
+002F6F13   // 0xB0  ori x30, x30, 2         ne doit PAS s'executer (x30 bit 1)
+00109463   // 0xB4  bne x1, x1, +8       B : NON pris
+002FEF93   // 0xB8  ori x31, x31, 2         doit s'executer (x31 bit 1)
+00114463   // 0xBC  blt x2, x1, +8       B : PRIS -> saute l'ori suivant
+004F6F13   // 0xC0  ori x30, x30, 4         ne doit PAS s'executer (x30 bit 2)
+0020C463   // 0xC4  blt x1, x2, +8       B : NON pris
+004FEF93   // 0xC8  ori x31, x31, 4         doit s'executer (x31 bit 2)
+0020D463   // 0xCC  bge x1, x2, +8       B : PRIS -> saute l'ori suivant
+008F6F13   // 0xD0  ori x30, x30, 8         ne doit PAS s'executer (x30 bit 3)
+00115463   // 0xD4  bge x2, x1, +8       B : NON pris
+008FEF93   // 0xD8  ori x31, x31, 8         doit s'executer (x31 bit 3)
+0020E463   // 0xDC  bltu x1, x2, +8      B : PRIS -> saute l'ori suivant
+010F6F13   // 0xE0  ori x30, x30, 16        ne doit PAS s'executer (x30 bit 4)
+00116463   // 0xE4  bltu x2, x1, +8      B : NON pris
+010FEF93   // 0xE8  ori x31, x31, 16        doit s'executer (x31 bit 4)
+00117463   // 0xEC  bgeu x2, x1, +8      B : PRIS -> saute l'ori suivant
+020F6F13   // 0xF0  ori x30, x30, 32        ne doit PAS s'executer (x30 bit 5)
+0020F463   // 0xF4  bgeu x1, x2, +8      B : NON pris
+020FEF93   // 0xF8  ori x31, x31, 32        doit s'executer (x31 bit 5)
+008000EF   // 0xFC  jal x1, +8           J : x1 = pc + 4, saute l'ori suivant
+040F6F13   // 0x100  ori x30, x30, 64        ne doit PAS s'executer (x30 bit 6)
+11500C13   // 0x104  addi x24, x0, 0x115  x24 = 0x115 (impair expres)
+000C0167   // 0x108  jalr x2, 0(x24)      J : x2 = pc + 4, va a 0x114
+080F6F13   // 0x10C  ori x30, x30, 0x80      ne doit PAS s'executer (x30 bit 7)
+100F6F13   // 0x110  ori x30, x30, 0x100     ne doit PAS s'executer (x30 bit 8)
+00000073   // 0x114  ecall

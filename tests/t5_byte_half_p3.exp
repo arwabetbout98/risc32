@@ -1,0 +1,9 @@
+# t5_byte_half avec 3 nop de padding
+mem 16 FFFE8500
+x4 FFFE8500
+x5 FFFFFF85
+x6 00000085
+x7 FFFFFFFE
+x8 0000FFFE
+x9 00000000
+cycles 57

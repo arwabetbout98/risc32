@@ -1,0 +1,30 @@
+# ===== fichiers generes par la simulation (scripts/run_regression.py) =====
+build/
+
+# ===== fichiers generes par Vivado =====
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.backup.*
+xsim.dir/
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.gen/
+*.hw/
+*.ip_user_files/
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv/
+
+# ===== editeurs et systeme =====
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
